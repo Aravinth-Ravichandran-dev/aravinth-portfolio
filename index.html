@@ -684,7 +684,10 @@ kbd{font-family:var(--f-mono);font-size:11.5px;padding:2px 6px;border-radius:6px
 .proj-body .tags{margin-top:auto;padding-top:4px}
 .viz{position:relative;aspect-ratio:16/9;border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
   background:linear-gradient(150deg,color-mix(in srgb,var(--cobalt) 16%,var(--surface-solid)),color-mix(in srgb,var(--mint) 10%,var(--surface-solid)))}
-.viz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj .viz{aspect-ratio:16/10;min-height:0;padding:0;flex:none}
+.viz img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cover-fallback{display:contents}
+.viz img + .cover-fallback{display:none}
 .viz .ph{font-family:var(--f-display);font-weight:700;font-size:28px;letter-spacing:-.03em;opacity:.75}
 .viz-note{position:absolute;right:12px;bottom:10px;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-solid);padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
 .viz .mock{max-width:420px}
@@ -1420,7 +1423,8 @@ html.locked{overflow:hidden}
   var ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
   var ICON_AWARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>';
   var projects = [
-    { id:'contractor', metrics:[], video:'', variant:'flow', roleShort:'Designed & built', cats:['gtm','ai'], kind:'Lead generation', title:'B2B lead generation engine',
+    { id:'contractor', img:'assets/images/b2b-lead-generation.webp', imgAlt:'Decision-makers matched by role, with one contact awaiting review.',
+      metrics:[], video:'', variant:'flow', roleShort:'Designed & built', cats:['gtm','ai'], kind:'Lead generation', title:'B2B lead generation engine',
       viz:'flow', vizSteps:['Directories','Clay + AI','CEO & estimator','HubSpot'],
       sum:'Turns public directories and event lists into enriched, ready-to-contact leads, with the right decision-makers already identified.',
       context:'B2B sales teams need to reach the people who actually decide, whether that’s a CEO at a SaaS company or the chief estimator at a construction firm. Finding the companies and then researching those people by hand was slow and inconsistent.',
@@ -1428,7 +1432,8 @@ html.locked{overflow:hidden}
       steps:['Collect companies from directories, events and public data with Apify scrapers','Orchestrate the whole flow in n8n, from scrape to CRM','Enrich each company with Clay and AI research','Find the decision-makers, from CEOs to role-specific contacts like estimators','Clean, de-duplicate and validate','Deliver into HubSpot for sales'],
       out:'Each lead reaches sales with the company profile and the right decision-makers already attached, so a rep’s first step is a conversation, not a research task.',
       tags:['Apify','n8n','Clay','HubSpot','OpenAI','Data validation'] },
-    { id:'routing', metrics:[], video:'', variant:'beforeafter', roleShort:'Designed & configured', cats:['gtm'], kind:'CRM automation', title:'HubSpot routing and scheduling',
+    { id:'routing', img:'assets/images/hubspot-routing.webp', imgAlt:'HubSpot assigns a sales rep and schedules a meeting.',
+      metrics:[], video:'', variant:'beforeafter', roleShort:'Designed & configured', cats:['gtm'], kind:'CRM automation', title:'HubSpot routing and scheduling',
       viz:'route',
       sum:'Assigns every new lead to the right rep, keeps the pipeline moving and gets meetings booked.',
       context:'Leads that sit unassigned go cold. Manual assignment, inconsistent segmentation and back-and-forth scheduling were slowing the team down.',
@@ -1437,7 +1442,8 @@ html.locked{overflow:hidden}
       after:['Every new lead is assigned to the right owner automatically','Contacts segmented by rules the whole team agreed','Deals move stage when the triggering action happens','Prospects book straight into the rep’s calendar'],
       out:'No new lead waits for someone to assign it, and booking a meeting no longer needs back-and-forth emails.',
       tags:['HubSpot','Workflows','Lead routing','Calendar'] },
-    { id:'aienrich', metrics:[], video:'', variant:'beforeafter', baLabels:['Record before','Record after'], roleShort:'AI steps & prompts', cats:['gtm','ai'], kind:'AI workflow', title:'AI enrichment workflows',
+    { id:'aienrich', img:'assets/images/ai-enrichment.webp', imgAlt:'OpenAI and Claude turn website, news and job data into a company profile.',
+      metrics:[], video:'', variant:'beforeafter', baLabels:['Record before','Record after'], roleShort:'AI steps & prompts', cats:['gtm','ai'], kind:'AI workflow', title:'AI enrichment workflows',
       viz:'record',
       sum:'AI research steps inside the enrichment pipeline that fill in what data providers miss.',
       context:'Standard data providers leave gaps, especially for small and mid-sized companies, and filling them by hand does not scale.',
@@ -1446,7 +1452,8 @@ html.locked{overflow:hidden}
       after:['Short company summary written from public sources','Roles checked against the company’s own pages','Gaps filled where the evidence is clear','Uncertain answers flagged for review, never guessed'],
       out:'Gaps that used to need a person to research are filled automatically, and anything uncertain is flagged instead of guessed.',
       tags:['OpenAI','Clay','Prompt engineering','AI APIs'] },
-    { id:'resume', metrics:[], video:'', variant:'result', roleShort:'iOS + AI features', cats:['ai','apps'], kind:'AI product', title:'Resume Coach AI', img:'resume-coach.png', mock:true,
+    { id:'resume', img:'assets/images/resume-coach.webp', imgAlt:'A mock interview with voice input and feedback on an answer.',
+      metrics:[], video:'', variant:'result', roleShort:'iOS + AI features', cats:['ai','apps'], kind:'AI product', title:'Resume Coach AI', mock:true,
       sum:'Interview preparation with resume parsing, voice-based mock interviews, an AI chat mentor and personalised feedback.',
       award:'IndeHub Hackathon 2025 semi-final winner, picked from 1000+ submissions.',
       context:'Candidates rarely get realistic interview practice or specific feedback on how they answer.',
@@ -1454,14 +1461,16 @@ html.locked{overflow:hidden}
       steps:['Parse the resume to tailor every question','Run voice-based mock interviews with speech recognition','Coach through an AI chat mentor','Give personalised feedback after each session'],
       out:'Semi-final winner at IndeHub 2025, chosen from 1000+ submissions across 8+ states, then presented at the grand finale at the Apple Developer Center, Bengaluru.',
       tags:['SwiftUI','OpenAI','Speech','Firebase'] },
-    { id:'fruits', metrics:[], video:'', variant:'result', roleShort:'Sole designer & developer', cats:['apps'], kind:'Live product', title:'Just Fruits', img:'just-fruits.png', link:'https://justfruits.in/', linkText:'Visit justfruits.in',
+    { id:'fruits', img:'assets/images/just-fruits.webp', imgAlt:'A fruit box beside the ordering screen with a quantity selector and cart.',
+      metrics:[], video:'', variant:'result', roleShort:'Sole designer & developer', cats:['apps'], kind:'Live product', title:'Just Fruits', link:'https://justfruits.in/', linkText:'Visit justfruits.in',
       sum:'A production Flutter app I designed, developed and host end to end, used by real customers.',
       context:'A fruit business needed its own app to take orders directly from customers.',
       role:'Sole designer and developer, responsible for the app, its APIs and hosting.',
       steps:['Design the customer experience and catalogue','Build the app in Flutter for Android and iOS','Connect REST APIs for products and orders','Deploy and host the live service'],
       out:'Live at justfruits.in and taking orders from real customers, with the app, APIs and hosting all built and run by me.',
       tags:['Flutter','Dart','REST APIs','Hosting'] },
-    { id:'annotation', metrics:[], video:'', variant:'problem', roleShort:'iOS app & drawing tools', cats:['apps'], kind:'iOS app', title:'Annotation Analytics', img:'annotation-analytics.png',
+    { id:'annotation', img:'assets/images/annotation-analytics.webp', imgAlt:'An iPhone editor with separate annotation boxes around a pedestrian and a car.',
+      metrics:[], video:'', variant:'problem', roleShort:'iOS app & drawing tools', cats:['apps'], kind:'iOS app', title:'Annotation Analytics',
       sum:'A native iOS app for marking up images, with advanced drawing tools, uploads and fast rendering.',
       context:'Teams needed to mark up images precisely on their iPhones, without the app slowing down on large photos.',
       role:'Designed and built the iOS app and its drawing tools.',
@@ -1513,8 +1522,8 @@ html.locked{overflow:hidden}
         '<div class="ios-photo"><span class="box b1"><em>Crack</em></span><span class="box b2"><em>Joint</em></span><svg viewBox="0 0 200 160" preserveAspectRatio="none"><path d="M18 130 C60 100 90 140 130 80 S180 50 190 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>'+
         '<div class="ios-tools"><i></i><i class="on"></i><i></i><i></i><i></i></div>')+'</div>';
     var note = '<span class="viz-note">Illustration</span>';
-    var img = p.img ? '<img src="'+p.img+'" alt="'+esc(p.title)+' screens" loading="lazy" onerror="this.remove()">' : '';
-    return '<div class="viz viz-'+p.id+'" aria-hidden="'+(p.img?'false':'true')+'">'+art+note+img+'</div>';
+    var img = p.img ? '<img src="'+p.img+'" alt="Illustration: '+esc(p.imgAlt || p.title)+'" loading="lazy" decoding="async" onerror="this.remove()">' : '';
+    return '<div class="viz viz-'+p.id+'" aria-hidden="'+(p.img?'false':'true')+'">'+img+'<div class="cover-fallback" aria-hidden="true">'+art+note+'</div></div>';
   }
   grid.innerHTML = projects.map(function(p){
     return '<article class="proj card spot" data-cats="'+p.cats.join(' ')+'" style="view-transition-name:p-'+p.id+'">'+
